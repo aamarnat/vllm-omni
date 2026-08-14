@@ -109,6 +109,7 @@ class OmniPlatform(Platform):
         cls,
         selected_backend: str | None,
         head_size: int,
+        allow_trtllm_default: bool = True,
     ) -> str:
         """Get the diffusion attention backend class path for this platform.
 
@@ -119,6 +120,14 @@ class OmniPlatform(Platform):
             selected_backend: User-selected backend name (e.g., "FLASH_ATTN",
                 "TORCH_SDPA", "SAGE_ATTN"). If None, uses platform default.
             head_size: Attention head size.
+            allow_trtllm_default: Whether the platform may pick TRTLLM_ATTN as
+                its default when nothing was selected explicitly. Part of this
+                signature because the selector passes it to every platform by
+                keyword. Only CUDA acts on it; every other platform accepts and
+                ignores it, since TRT-LLM is NVIDIA only and can never be their
+                default. Overrides must still declare it: Python dispatches to
+                the override, so a subclass that omits it raises TypeError at
+                call time no matter what this base declares.
 
         Returns:
             Fully qualified class path of the selected backend.

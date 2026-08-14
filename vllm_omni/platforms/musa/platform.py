@@ -45,6 +45,7 @@ class MUSAOmniPlatform(OmniPlatform, MUSAPlatformBase):
         cls,
         selected_backend: str | None,
         head_size: int,
+        allow_trtllm_default: bool = True,  # accepted and ignored: NVIDIA only
     ) -> str:
         """Get the diffusion attention backend class path for MUSA platform.
 

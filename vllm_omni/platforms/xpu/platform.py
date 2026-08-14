@@ -44,6 +44,7 @@ class XPUOmniPlatform(OmniPlatform, XPUPlatform):
         cls,
         selected_backend: str | None,
         head_size: int,
+        allow_trtllm_default: bool = True,  # accepted and ignored: NVIDIA only
     ) -> str:
         compute_capability = torch.xpu.get_device_capability()
         # Intel Max 1100 and 1550 will not support flash_attn currently

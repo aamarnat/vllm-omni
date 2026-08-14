@@ -123,6 +123,7 @@ class NPUOmniPlatform(OmniPlatform, NPUPlatform):
         cls,
         selected_backend: str | None,
         head_size: int,
+        allow_trtllm_default: bool = True,  # accepted and ignored: NVIDIA only
     ) -> str:
         from importlib.util import find_spec
 
